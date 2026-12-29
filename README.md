@@ -1,209 +1,120 @@
 # Smartphone Market Analysis: Exploring Pricing Patterns and Specification Trends
 
-## 1. Background
+An end-to-end exploratory data analysis (EDA) of **829 web-scraped smartphone listings** from Smartprix, examining how hardware specifications, connectivity features, and brand positioning relate to retail pricing in India (INR).
 
-Online smartphone catalogs list a wide range of devices spanning budget handsets, mid-range models, and premium flagships across numerous manufacturers. These devices differ across multiple technical attributes, such as RAM, internal storage, processor characteristics, battery capacity, display specifications, camera configurations, operating systems, and connectivity options, while also varying substantially in retail price.
+---
 
-Because manufacturers release overlapping models within narrow price ranges, comparing smartphones solely by reading individual specification sheets can be difficult for everyday buyers.
+## 1. Background & Problem Statement
 
-This project uses a structured dataset of smartphone listings to explore pricing patterns, specification distributions, and differences in hardware configurations across brands and price segments.
+Online smartphone catalogs list hundreds of overlapping models spanning budget handsets, mid-range devices, and premium flagships across dozens of brands. Retail listings often emphasize headline specifications—such as camera megapixels, battery capacity, RAM, or composite specs scores—which can make it seem like higher numbers always mean a more expensive or better phone.
 
-## 2. Problem Statement
+In practice, devices with similar specification sheets can be priced very differently across brands, while phones in the same price bracket frequently involve hardware trade-offs. Without structured analysis across listings, it is difficult to tell which specifications actually scale with price and which ones do not.
 
-Consumers often struggle to interpret how smartphone specifications, brand positioning, and retail prices relate to one another.
+---
 
-Retail listings frequently highlight headline numbers such as RAM capacity, camera megapixels, battery size, or composite specification scores, which can create the impression that higher numerical values automatically translate to superior overall quality.
+## 2. Project Aim & Analytical Objectives
 
-In practice, models with similar specification sheets may be priced differently across brands, while devices in the same price range often involve competing hardware trade-offs.
+This project analyzes pricing patterns, specification distributions, and brand-level variations across smartphone listings using Python, Pandas, descriptive statistics, Spearman rank correlation, and data visualization. Because the dataset is observational and cross-sectional, all findings describe **statistical associations**, not causal effects or price predictions.
 
-Without structured, data-driven comparison across listings, buyers lack an objective way to understand typical hardware configurations at different price levels or to evaluate specification-based trade-offs before making a purchasing decision.
+1. **Examine Market Distributions:** Analyze distributions, central tendencies (median/IQR), skewness, missingness, and outliers across retail prices and hardware specifications.
+2. **Establish Data-Driven Price Tiers:** Segment listings into four equal-sized price quartiles (`Budget`, `Lower-Mid`, `Upper-Mid`, `Premium`) based on the observed price distribution.
+3. **Evaluate Specification-to-Price Associations:** Measure the direction and strength of monotonic relationships between hardware specs and retail price using Spearman rank correlation and log-scaled comparisons.
+4. **Compare Brand & OS Positioning:** Compare price ranges, median pricing, processor ecosystems, and typical hardware profiles across the top brands and operating systems.
+5. **Analyze Feature Adoption & Trade-Offs:** Track how connectivity features (5G, NFC, eSIM, IR blaster) and hardware specs change across price tiers.
 
-This project investigates these patterns through data collection, cleaning, feature engineering, and exploratory data analysis.
+---
 
-## 3. Project Aim
+## 3. Research Questions
 
-This project aims to analyze pricing patterns, specification distributions, and brand-level variations across smartphone listings represented in a web-scraped, cleaned, and feature-engineered dataset.
+- **Price Distribution & Segmentation:** How are smartphone listing prices distributed, and what typical hardware profiles characterize each price quartile?
+- **Specification-to-Price Relationships:** Which technical specifications (RAM, storage, processor clock speed, pixel density, battery capacity, charging wattage, camera megapixels) show the strongest and weakest associations with price?
+- **Brand & Ecosystem Positioning:** How do major brands, processor families, and operating systems (Android vs. iOS) differ in median price and price spread?
+- **Feature Adoption Across Tiers:** At which price tiers do features like 5G, NFC, eSIM, and IR blasters become common—and which features plateau or decline in premium segments?
 
-Using Python, Pandas, exploratory data analysis (EDA), descriptive statistics, correlation analysis, and data visualization, the study examines measurable relationships between technical specifications and retail prices to support more informed, specification-aware consumer comparisons.
+---
 
-Because the analysis is observational and cross-sectional, it focuses on statistical associations rather than establishing causal effects or making predictive claims.
+## 4. Dataset Overview
 
-## 4. Analytical Objectives
-
-1. **Examine Market Distributions Within the Dataset:** Analyze the distributions, central tendencies, dispersion, skewness, and outliers of retail prices and available hardware specifications across the collected smartphone listings.
-
-2. **Establish Transparent Price Segments:** Categorize smartphone listings into defensible price tiers using data-driven quantiles, such as quartiles or percentiles, or distribution-justified price brackets determined after inspecting the actual price distribution.
-
-3. **Evaluate Specification-to-Price Associations:** Measure the direction and strength of relationships between technical attributes and retail price using correlation analysis and group comparisons, while explicitly distinguishing statistical correlation from causation.
-
-4. **Compare Brand and Operating System Positioning:** Examine how brands and operating systems represented in the dataset differ in price range, median pricing, typical hardware specifications, and feature availability.
-
-5. **Analyze Feature Prevalence and Trade-Off Patterns:** Investigate how specific hardware and connectivity features, where available in the dataset, are distributed across price segments, and observe how their prevalence changes as prices increase.
-
-6. **Perform Specification-Based Value-for-Money Comparisons:** Define and evaluate relative value-for-money in a measurable, specification-based manner by comparing hardware offerings relative to retail price within comparable price segments, while clearly noting that this reflects specification parity rather than overall real-world device quality.
-
-## 5. Research Questions
-
-- **Price Distribution and Segmentation:** How are smartphone retail prices distributed across the collected dataset, and what typical hardware specification profiles characterize each data-driven price tier?
-
-- **Specification-to-Price Relationships:** Which available technical specifications, such as RAM, internal storage, processor attributes, display metrics, battery capacity, charging specifications, or camera configurations, show stronger or weaker statistical associations with retail price?
-
-- **Brand and Ecosystem Comparisons:** How do brands and operating systems represented in the dataset differ in their price ranges, typical specification profiles, and positioning across price tiers?
-
-- **Feature Adoption and Trade-Offs:** Across price tiers, at what levels do modern features, such as advanced connectivity or higher display refresh rates where available, become more prevalent, and which features appear less frequently in higher-priced segments?
-
-- **Specification-Based Value Patterns:** Within comparable price tiers, how do brands and models compare on measurable specification-to-price ratios, and how closely do headline specifications, such as camera megapixels or battery capacity, align with broader specification profiles and retail price?
-
-## 6. Scope
-
-### In-Scope
-
-- **Data Scope:** Cross-sectional smartphone listings represented in the web-scraped dataset, cleaned and feature-engineered using Python and Pandas. All observations and findings apply strictly to the listings captured in this dataset rather than the entire smartphone market.
-
-- **Analytical Scope:** Univariate, bivariate, and multivariate exploratory data analysis, descriptive statistics, correlation analysis, group-wise comparisons, and visual storytelling.
-
-- **Comparison Scope:** Specification-based comparisons using recorded hardware attributes and listed retail prices.
-
-- **Data Preparation Scope:** Web scraping, data extraction, standardization, data quality checks, duplicate handling, and feature engineering.
-
-### Out-of-Scope
-
-- **Predictive and ML Methods:** Machine learning algorithms, automated price prediction, recommendation systems, or application/model deployment within the current analytical phase.
-
-- **Causal Inference:** Determining whether specific hardware components directly cause price increases, as retail pricing also reflects unobserved commercial factors such as branding, marketing, supply costs, and positioning strategy.
-
-- **Temporal and Historical Trends:** Longitudinal price tracking, depreciation analysis, promotional discount cycles, or market-share trends over time, as the dataset represents a cross-sectional snapshot.
-
-- **Real-World Quality and Consumer Experience:** Factors not captured in specification sheets, including actual camera image processing, thermal performance, software stability, build durability, customer satisfaction, user reviews, and after-sales service.
-
-## 7. Dataset Overview
-
-The dataset was collected from smartphone listings available on Smartprix using web scraping techniques.
-
-The raw listings underwent data extraction, cleaning, standardization, feature engineering, and duplicate removal to prepare them for analysis.
-
-### Final Dataset
+The dataset was collected from Smartprix smartphone listings via web scraping and processed through HTML extraction, cleaning, standardization, deduplication, and feature engineering.
 
 | Attribute | Description |
-|---|---|
-| Source | Smartprix |
-| Unique Smartphone Models | 829 |
-| Brands Represented | 33 |
-| Total Features | 44 columns |
-| Data Type | Structured tabular data |
-| Currency | Indian Rupees (INR) |
-| Nature of Data | Cross-sectional smartphone listings |
+| :--- | :--- |
+| **Source** | Smartprix (web-scraped listings) |
+| **Total Listings** | 829 smartphone models |
+| **Brands Represented** | 33 brands |
+| **Total Features** | 44 cleaned & engineered features (45 including `price_tier`) |
+| **Currency** | Indian Rupees (INR / ₹) |
+| **Nature of Data** | Cross-sectional snapshot of retail listings |
 
-The dataset includes smartphone prices, brand and model information, hardware specifications, display and camera attributes, connectivity features, and derived analytical variables.
+*Note: Findings apply strictly to the 829 collected listings and should not be interpreted as total market sales or market share.*
 
-The observations represent the listings collected during the scraping process and should not be treated as a complete representation of the Indian smartphone market.
+---
 
-## 8. Methodology
+## 5. Methodology
 
-The project follows a structured data analysis workflow.
+1. **Web Scraping & Extraction:** Collected smartphone listing pages from Smartprix using Selenium and BeautifulSoup and parsed raw specification text into structured columns.
+2. **Data Cleaning & Standardization:** Resolved inconsistent text casing, units, malformed records, corrupted PPI values (`< 100`), duplicate listings, and unstructured spec strings using Python and Pandas.
+3. **Feature Engineering:** Extracted and derived analytical fields including `charging_watt`, `total_cameras`, `total_pixel`, `refresh_rate_hz_group`, and quartile-based `price_tier`.
+4. **Univariate Analysis:** Inspected distributions, skewness, missing values, and IQR-based outliers using histograms, box plots, and summary statistics—verifying extreme observations (such as foldables and ultra-budget models) before deciding to retain them.
+5. **Bivariate & Multivariate Analysis:**
+   - Used **Spearman rank correlation** (suited for heavily right-skewed prices and non-linear monotonic trends) and log-scaled scatter/box plots to evaluate spec-to-price relationships.
+   - Built a **connectivity adoption heatmap** across the four price quartiles.
+   - Generated a **full Spearman correlation matrix** to check multicollinearity among numeric specs and **grouped median summary tables** across price tiers and the top 15 brands.
 
-### 1. Web Scraping and Data Collection
+---
 
-Smartphone listing information was collected from Smartprix using Selenium and BeautifulSoup.
+## 6. Key Findings
 
-The collection process involved accessing listing pages, retrieving relevant HTML content, and extracting available smartphone information and specifications.
+### Price Distribution & Tiers
+- **Heavily right-skewed pricing:** Median price is **₹28,890** vs. a mean of **₹42,912** (skewness **3.54**, range **₹5,999 – ₹4,49,900**). About **73%** of listings fall between ₹10,000 and ₹50,000, with 85 high-price outliers above ₹85,562 (premium flagships and foldables).
+- **Price Quartiles:** Budget (`≤ ₹18,790`), Lower-Mid (`₹18,791 – ₹28,890`), Upper-Mid (`₹28,891 – ₹45,499`), and Premium (`> ₹45,499`).
 
-### 2. Data Extraction
+### What Scales Strongly with Price
+- **Performance & Memory lead:** Apart from Smartprix's composite `specs_score` (**ρ = 0.94**, which is constructed from specs), retail price correlates most strongly with **processor clock speed (0.85)**, **RAM (0.84)**, **internal storage (0.83)**, and **pixel density / PPI (0.72)**.
+- **Stepwise storage pricing:** Median price roughly doubles with each major storage tier—₹13,499 (64 GB) → ₹24,590 (128 GB) → ₹44,999 (256 GB) → ₹91,999 (512 GB).
+- **Multicollinearity:** RAM, storage, and clock speed are strongly correlated with each other (**0.72 – 0.81**), so their individual price effects overlap.
 
-The collected HTML content was processed to extract smartphone names, prices, and technical specification details into a structured format suitable for further analysis.
+### What Does *Not* Scale with Price
+- **Battery capacity has almost no link with price (ρ = −0.07):** Median battery capacity is **6,000 mAh** across the first three price tiers and drops to **5,000 mAh** in Premium. Filtering to Android-only listings yields **ρ = 0.02**, confirming this is not solely an iPhone effect.
+- **Headline camera megapixels are weak indicators:** Primary rear camera MP has only a weak association with price (**0.38**), whereas front camera MP shows a moderate link (**0.64**). Display size (**0.15**) and refresh rate (**0.34**) also show weak correlations.
+- **Expandable storage disappears in premium phones:** Listings with *no* memory card slot have a median price of **₹49,999**, compared to **₹21,999** (hybrid) and **₹15,999** (dedicated).
 
-### 3. Data Cleaning
+### Connectivity Adoption Across Price Tiers
+- **5G is now mainstream:** Present in **81.9%** of all listings, jumping from **40.4%** in Budget to **90.3%** in Lower-Mid and **98–99%** in Upper-Mid and Premium.
+- **NFC & eSIM separate Premium phones:** NFC rises steadily from **3.8%** (Budget) to **89.4%** (Premium). eSIM stays at **≤ 7.2%** below Premium before jumping to **52.7%** in Premium (and **~94%** of Apple listings).
+- **IR blaster peaks in mid-range:** Adoption rises from **14.4%** (Budget) to **42.5%** (Upper-Mid), then drops to **35.7%** in Premium.
 
-The raw dataset was examined for data quality issues, including:
+### Brand, Processor & OS Positioning
+- **Catalog concentration:** Samsung (**16.6%**), Realme (**12.5%**), and Oppo (**9.9%**) lead in listing count; the top 10 brands account for **79.4%** of all listings.
+- **Ecosystem pricing:** Android makes up **96.3%** of listings (median **₹27,999**) vs. iOS at **3.7%** (31 Apple listings, median **₹1,40,900**). Among the top 15 brands, Apple and Google sit at the top in median price, while Lava sits at the bottom (**₹12,999**).
+- **Processors:** MediaTek (**46.6%**) and Snapdragon (**31.5%**) power **78.1%** of listings with known chips, spanning wide price ranges.
 
-- Inconsistent text and numeric formats
-- Malformed or incomplete records
-- Duplicate smartphone listings
-- Inconsistent specification units
-- Missing and invalid values
-- Unstructured or combined specification fields
+---
 
-Cleaning and standardization were performed using Python and Pandas to improve data consistency and analytical usability.
+## 7. Tools & Technologies
 
-### 4. Feature Engineering
+- **Python** – Data scraping, cleaning, and analysis
+- **Pandas & NumPy** – Data manipulation, feature engineering, and statistical summaries
+- **Matplotlib & Seaborn** – Data visualization (histograms, box plots, scatter plots, heatmaps)
+- **Selenium & BeautifulSoup** – Web scraping and HTML parsing
+- **Google Colab / Jupyter Notebook** – Interactive analysis and documentation
 
-Raw specification fields were transformed into structured analytical features.
+---
 
-Additional variables were derived where appropriate to support comparisons, statistical analysis, and visualization.
+## 8. Scope & Limitations
 
-### 5. Exploratory Distribution Analysis
+### Out of Scope
+- Machine learning price prediction, recommendation systems, or deployment.
+- Causal inference (proving that any single component *causes* a price increase).
+- Longitudinal price tracking, discounts, or real-world performance benchmarks (camera image processing, thermals, durability, user reviews).
 
-Summary statistics, including mean, median, interquartile range, standard deviation, minimum, and maximum, are used to understand distributions and variability.
+### Key Limitations
+- **Listings ≠ Sales:** A brand with more listings may simply release more RAM/storage variants rather than sell more units.
+- **Correlation ≠ Causation:** Features like eSIM or NFC are strongly associated with higher prices because they are bundled into flagship tiers, not because they independently drive the price jump.
+- **Source Missingness:** Several fields have missing values from the source catalog—notably, **93 listings lack charging wattage (including all 31 Apple listings)**, and **239 listings lack memory card slot information**.
 
-Histograms, box plots, and other visualizations are used to inspect skewness, identify unusual observations, and understand feature distributions.
+---
 
-### 6. Data-Driven Price Segmentation
+## 9. Project Status
 
-Smartphone listings are categorized into price segments using observed dataset quantiles or distribution-justified intervals.
-
-These segments provide a consistent basis for comparing typical hardware configurations, feature availability, and brand positioning across price levels.
-
-### 7. Statistical Association and Group Comparison
-
-Correlation analysis and grouped summary statistics are used to examine relationships between prices and technical specifications.
-
-Pearson correlation is considered for linear relationships, while Spearman correlation is used to examine monotonic relationships, particularly where variables are skewed or relationships may not be linear.
-
-Brand-wise, operating-system-wise, and price-segment comparisons are used to identify differences in typical hardware configurations and feature prevalence.
-
-### 8. Specification-Based Value Evaluation and Visualization
-
-Specification-based comparisons are performed within comparable price segments to examine hardware-to-price balance.
-
-Visualizations are used to communicate the results clearly while avoiding claims about overall device quality or real-world performance beyond what the dataset supports.
-
-## 9. Key Findings
-
-The exploratory analysis has identified several notable patterns within the collected dataset.
-
-- Smartphone prices are right-skewed, with a relatively small number of premium devices contributing to the higher end of the price distribution.
-- RAM, internal storage, and processor clock speed show strong positive associations with smartphone prices.
-- Display pixel density also shows a positive relationship with price.
-- Battery capacity alone shows a relatively weak relationship with smartphone price.
-- The composite specification score shows a strong relationship with price, although its construction and relationship with other hardware features require careful consideration during interpretation.
-
-These findings describe statistical associations within the collected listings and do not establish causal relationships or predict prices for unseen devices.
-
-## 10. Tools and Technologies
-
-- **Python** – Data collection, processing, and analysis
-- **Pandas** – Data cleaning, manipulation, and exploratory analysis
-- **NumPy** – Numerical operations and statistical calculations
-- **Matplotlib** – Data visualization
-- **Seaborn** – Statistical visualization
-- **BeautifulSoup** – HTML parsing and data extraction
-- **Selenium** – Browser automation and web scraping
-- **Jupyter Notebook / Google Colab** – Interactive analysis and documentation
-
-## 11. Project Deliverables
-
-- Web scraping and data extraction scripts
-- Cleaned and feature-engineered smartphone dataset
-- Exploratory data analysis notebook
-- Statistical summaries and visualizations
-- Analysis of pricing patterns, specification relationships, and brand positioning
-
-## 12. Limitations
-
-- The dataset represents listings collected from Smartprix during a particular collection period and may not reflect the entire smartphone market.
-- Listed prices and specifications may change over time.
-- Some specification fields may contain missing values or inconsistencies originating from source listings.
-- Correlation analysis identifies statistical relationships but does not establish causation.
-- Specification-based comparisons do not account for real-world performance, software optimization, reliability, or user experience.
-- Composite specification scores may combine multiple hardware attributes and should be interpreted carefully when examining relationships with individual specifications.
-
-## Project Status
-
-Data collection, HTML extraction, data cleaning, standardization, and feature engineering have been carried out.
-
-The cleaned dataset contains 829 unique smartphone models across 33 brands and 44 columns.
-
-Exploratory data analysis is being conducted to investigate pricing patterns, specification distributions, feature prevalence, brand positioning, and specification-based value comparisons.
-
-The current phase focuses on descriptive and statistical analysis. Machine learning-based price prediction and other predictive applications are outside the scope of this phase.
-
+**Completed (EDA Phase).** Data collection, HTML extraction, cleaning, feature engineering, and univariate/bivariate/multivariate exploratory data analysis are complete.
